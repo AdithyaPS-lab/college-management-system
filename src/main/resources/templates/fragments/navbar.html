@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar" class="navbar">
+    <h1>College Management System</h1>
+    <div class="nav-right">
+        <span>Welcome, <strong sec:authentication="name">User</strong></span>
+        <span class="badge" sec:authentication="principal.authorities">ROLE</span>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-logout">Logout</button>
+        </form>
+    </div>
+</nav>
+</body>
+</html>

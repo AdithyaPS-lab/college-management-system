@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - College Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div class="card">
+        <h2>Add New Course</h2>
+        <form th:action="@{/admin/courses}" th:object="${newCourse}" method="post"
+              style="display: grid; grid-template-columns: 1fr 2fr 1.5fr auto; gap: 0.75rem; align-items: end;">
+            <div>
+                <label for="code">Course Code</label>
+                <input type="text" id="code" th:field="*{code}" placeholder="e.g. CS305" required>
+            </div>
+            <div>
+                <label for="title">Course Title</label>
+                <input type="text" id="title" th:field="*{title}" placeholder="e.g. Operating Systems" required>
+            </div>
+            <div>
+                <label for="department">Department</label>
+                <input type="text" id="department" th:field="*{department}" placeholder="e.g. Computer Science" required>
+            </div>
+            <button type="submit" class="btn">Add Course</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Manage Courses</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Code</th>
+                    <th>Title</th>
+                    <th>Department</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="course : ${courses}">
+                    <td th:text="${course.id}">1</td>
+                    <td th:text="${course.code}">CS101</td>
+                    <td th:text="${course.title}">Intro to Java</td>
+                    <td th:text="${course.department}">CS</td>
+                    <td>
+                        <form th:action="@{/admin/courses/{id}/delete(id=${course.id})}" method="post">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>System Users</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="user : ${users}">
+                    <td th:text="${user.id}">1</td>
+                    <td th:text="${user.username}">admin</td>
+                    <td th:text="${user.fullName}">System Administrator</td>
+                    <td th:text="${user.role}">ADMIN</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
